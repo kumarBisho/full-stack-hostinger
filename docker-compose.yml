@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  server:
+    build: ./server
+    container_name: express-server
+    ports:
+      - 5000:5000
+    networks:
+      - full_stack_network
+    restart: unless-stopped
+    
+  client:
+    build: ./client
+    container_name: react-client
+    ports:
+      - 5174:3000
+    networks:
+      - full_stack_network
+    depends_on:
+      - server
+    restart: unless-stopped
+
+
+networks:
+  full_stack_network:
+    driver: bridge
